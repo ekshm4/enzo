@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AKAZI — Our Solution | ABADAHUSHA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --sand: #E8D5B0;
+      --dune: #C4A46B;
+      --earth: #8B6914;
+      --clay: #A0522D;
+      --dark: #1A1208;
+      --charcoal: #2D2416;
+      --ember: #D4622A;
+      --cream: #F5ECD7;
+      --dust: #6B5A3E;
+      --shadow: rgba(26, 18, 8, 0.7);
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(212, 98, 42, 0.16) 0%, transparent 55%),
+        radial-gradient(circle at 85% 30%, rgba(196, 164, 107, 0.18) 0%, transparent 60%),
+        radial-gradient(circle at 40% 80%, rgba(255, 255, 255, 0.06) 0%, transparent 55%),
+        linear-gradient(175deg, #0a0705 0%, #120f0c 50%, #0a0705 100%);
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9990;
+      opacity: 0.35;
+    }
+
+    .cursor {
+      position: fixed;
+      width: 12px;
+      height: 12px;
+      background: var(--ember);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease;
+      mix-blend-mode: screen;
+    }
+
+    .cursor-ring {
+      position: fixed;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--dune);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.18s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+      opacity: 0.6;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: fixed;
+      top: 1.25rem;
+      left: 50%;
+      right: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 0 2.5rem;
+      height: 72px;
+      width: min(1120px, calc(100% - 3rem));
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      box-shadow: 0 16px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .header-left {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .header-right {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .header-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.12em;
+      color: var(--cream);
+      text-decoration: none;
+      position: relative;
+    }
+
+    .header-logo span {
+      color: var(--ember);
+    }
+
+    nav a {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--sand);
+      text-decoration: none;
+      opacity: 0.7;
+      transition: opacity 0.2s, color 0.2s;
+    }
+
+    nav a:hover {
+      opacity: 1;
+      color: var(--dune);
+    }
+
+    .btn-cta {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0.55rem 1.4rem;
+      border: 1px solid var(--ember);
+      color: var(--ember);
+      background: transparent;
+      cursor: none;
+      transition: background 0.3s, color 0.3s;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .btn-cta:hover {
+      background: var(--ember);
+      color: var(--dark);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: none;
+      z-index: 200;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: var(--sand);
+      transition: all 0.35s ease;
+    }
+
+    .hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 18, 8, 0.98);
+      z-index: 150;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .mobile-nav.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .mobile-nav a {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      letter-spacing: 0.1em;
+      color: var(--cream);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .mobile-nav a:hover {
+      color: var(--ember);
+    }
+
+    /* ── HERO SECTION ── */
+    .hero-section {
+      padding: 10rem 2rem;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      max-width: 1200px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4.5rem;
+      letter-spacing: 0.15em;
+      line-height: 1.1;
+      color: var(--cream);
+      margin-bottom: 1rem;
+    }
+
+    .hero-title .highlight {
+      color: var(--ember);
+    }
+
+    .hero-description {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--sand);
+      max-width: 500px;
+    }
+
+    .hero-image {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-image img {
+      width: 100%;
+      max-width: 500px;
+      height: auto;
+      border-radius: 20px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-20px);
+      }
+    }
+
+    /* ── FEATURES SECTION ── */
+    .features-section {
+      padding: 8rem 2rem;
+      background: linear-gradient(175deg, rgba(26, 18, 8, 0.5) 0%, rgba(45, 31, 10, 0.5) 50%, rgba(26, 18, 8, 0.5) 100%);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 5rem;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .section-tag {
+      font-size: 0.85rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--dune);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem;
+      letter-spacing: 0.1em;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-description {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--sand);
+    }
+
+    .features-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .feature-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(18px);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: all 0.4s ease;
+    }
+
+    .feature-card:hover {
+      border-color: rgba(255, 255, 255, 0.24);
+      transform: translateY(-8px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    .feature-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .feature-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+      color: var(--cream);
+    }
+
+    .feature-description {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--sand);
+    }
+
+    /* ── HOW IT WORKS ── */
+    .how-it-works {
+      padding: 8rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 3rem;
+      margin-top: 4rem;
+    }
+
+    .step {
+      position: relative;
+      padding-left: 3rem;
+    }
+
+    .step::before {
+      content: attr(data-step);
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      color: var(--ember);
+      opacity: 0.3;
+    }
+
+    .step-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+      color: var(--cream);
+    }
+
+    .step-description {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--sand);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 3rem 2rem;
+      text-align: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--dust);
+      font-size: 0.85rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      header {
+        padding: 0 1.5rem;
+      }
+
+      .header-left nav,
+      .header-right .btn-cta {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .hero-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .hero-title {
+        font-size: 2.5rem;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .hero-section,
+      .features-section,
+      .how-it-works {
+        padding: 5rem 1.5rem;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .steps-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      header {
+        top: 1rem;
+        height: 60px;
+        padding: 0 1rem;
+      }
+
+      .hero-section {
+        padding-top: 10rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ── CURSOR ── -->
+  <div class="cursor"></div>
+  <div class="cursor-ring"></div>
+
+  <!-- ── HEADER ── -->
+  <header>
+    <div class="header-left">
+      <nav>
+        <a href="../index.html#hero">Home</a>
+        &nbsp;&nbsp;&nbsp;
+        <a href="../index.html#problem">Our Mission</a>
+        &nbsp;&nbsp;&nbsp;
+        <a href="./projects.html">Projects</a>
+      </nav>
+    </div>
+
+    <a href="../index.html" class="header-logo">ABA<span>DA</span>HUSHA</a>
+
+    <div class="header-right">
+      <nav>
+        <a href="../index.html#team">Team</a>
+        &nbsp;&nbsp;&nbsp;
+        <a href="./contact.html">Contact</a>
+      </nav>
+      <a href="./contact.html" class="btn-cta">Join Us</a>
+    </div>
+
+    <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMobileNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="../index.html#hero">Home</a>
+    <a href="../index.html#problem">Our Mission</a>
+    <a href="./projects.html">Projects</a>
+    <a href="../index.html#team">Team</a>
+    <a href="./contact.html">Contact</a>
+  </div>
+
+  <!-- ── HERO SECTION ── -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1 class="hero-title">AKA<span class="highlight">ZI</span><br>Your Digital Job Gateway</h1>
+        <p class="hero-description">AKAZI is the innovative mobile platform that connects job seekers with sustainable employment opportunities. By bridging the gap between skills and opportunities, we empower young people across Rwanda to build meaningful careers and end unemployment.</p>
+        <p class="hero-description">With an intuitive interface, live job postings, and skill-matching technology, AKAZI makes finding work simple, accessible, and impactful.</p>
+      </div>
+      <div class="hero-image">
+        <img src="../img/akazi-mockup.png" alt="AKAZI Mobile App Interface">
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FEATURES SECTION ── -->
+  <section class="features-section">
+    <div class="section-header">
+      <span class="section-tag">Platform Features</span>
+      <h2 class="section-title">What AKAZI Offers</h2>
+      <p class="section-description">A complete ecosystem designed to make job hunting transparent, accessible, and successful for every user.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="feature-icon">🔍</span>
+        <h3 class="feature-title">Smart Job Matching</h3>
+        <p class="feature-description">Our algorithm matches your skills and experience with jobs that fit your profile, saving you time and increasing success rates.</p>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-icon">📱</span>
+        <h3 class="feature-title">Mobile-First Design</h3>
+        <p class="feature-description">Built for accessibility on any device, AKAZI works seamlessly on smartphones, tablets, and desktops across all networks.</p>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-icon">💼</span>
+        <h3 class="feature-title">Real Job Listings</h3>
+        <p class="feature-description">Access live, verified job postings from trusted employers across various sectors and skill levels in Rwanda.</p>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-icon">🎯</span>
+        <h3 class="feature-title">Profile Showcase</h3>
+        <p class="feature-description">Build a professional profile highlighting your skills, experience, and certifications to attract employers and opportunities.</p>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-icon">🤝</span>
+        <h3 class="feature-title">Direct Connections</h3>
+        <p class="feature-description">Apply directly to employers, communicate with recruiters, and get feedback on your applications in real-time.</p>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-icon">📊</span>
+        <h3 class="feature-title">Application Tracking</h3>
+        <p class="feature-description">Monitor all your applications, track responses, and manage your job search progress from one central hub.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── HOW IT WORKS ── -->
+  <section class="how-it-works">
+    <div class="section-header">
+      <span class="section-tag">The Process</span>
+      <h2 class="section-title">How AKAZI Works</h2>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step" data-step="01">
+        <h3 class="step-title">Sign Up</h3>
+        <p class="step-description">Create your account and build your professional profile with your skills, experience, and job preferences.</p>
+      </div>
+
+      <div class="step" data-step="02">
+        <h3 class="step-title">Explore Jobs</h3>
+        <p class="step-description">Browse available job listings or let AKAZI recommend positions that match your qualifications and interests.</p>
+      </div>
+
+      <div class="step" data-step="03">
+        <h3 class="step-title">Apply Easily</h3>
+        <p class="step-description">Submit applications directly to employers with just a few taps. Your profile automatically highlights your relevant skills.</p>
+      </div>
+
+      <div class="step" data-step="04">
+        <h3 class="step-title">Get Connected</h3>
+        <p class="step-description">Receive instant feedback, connect with recruiters, and schedule interviews all through the AKAZI platform.</p>
+      </div>
+
+      <div class="step" data-step="05">
+        <h3 class="step-title">Land Your Job</h3>
+        <p class="step-description">Secure your position and start your career journey. Continue using AKAZI to advance and explore growth opportunities.</p>
+      </div>
+
+      <div class="step" data-step="06">
+        <h3 class="step-title">Keep Growing</h3>
+        <p class="step-description">Access skill-building resources, updates on career development, and connections to new opportunities as you progress.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <p>&copy; 2026 ABADAHUSHA. Empowering the future through AKAZI. | Kigali, Rwanda</p>
+  </footer>
+
+  <script>
+    // ── CURSOR TRACKING ──
+    const cursor = document.querySelector('.cursor');
+    const cursorRing = document.querySelector('.cursor-ring');
+
+    document.addEventListener('mousemove', (e) => {
+      const x = e.clientX;
+      const y = e.clientY;
+
+      cursor.style.left = x + 'px';
+      cursor.style.top = y + 'px';
+
+      cursorRing.style.left = x + 'px';
+      cursorRing.style.top = y + 'px';
+    });
+
+    // ── HOVER EFFECTS ──
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursorRing.style.width = '60px';
+        cursorRing.style.height = '60px';
+        cursorRing.style.opacity = '1';
+      });
+
+      el.addEventListener('mouseleave', () => {
+        cursorRing.style.width = '36px';
+        cursorRing.style.height = '36px';
+        cursorRing.style.opacity = '0.6';
+      });
+    });
+
+    // ── MOBILE NAV ──
+    function toggleMobileNav() {
+      const mobileNav = document.getElementById('mobileNav');
+      const hamburger = document.getElementById('hamburger');
+
+      mobileNav.classList.toggle('open');
+      hamburger.classList.toggle('open');
+    }
+
+    document.querySelectorAll('.mobile-nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('mobileNav').classList.remove('open');
+        document.getElementById('hamburger').classList.remove('open');
+      });
+    });
+  </script>
+</body>
+
+</html>

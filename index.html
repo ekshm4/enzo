@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ABADAHUSHA — End Unemployment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --sand: #E8D5B0;
+      --dune: #C4A46B;
+      --earth: #8B6914;
+      --clay: #A0522D;
+      --dark: #1A1208;
+      --charcoal: #2D2416;
+      --ember: #D4622A;
+      --cream: #F5ECD7;
+      --dust: #6B5A3E;
+      --shadow: rgba(26, 18, 8, 0.7);
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(212, 98, 42, 0.16) 0%, transparent 55%),
+        radial-gradient(circle at 85% 30%, rgba(196, 164, 107, 0.18) 0%, transparent 60%),
+        radial-gradient(circle at 40% 80%, rgba(255, 255, 255, 0.06) 0%, transparent 55%),
+        linear-gradient(175deg, #0a0705 0%, #120f0c 50%, #0a0705 100%);
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ── CURSOR ── */
+    .cursor {
+      position: fixed;
+      width: 12px;
+      height: 12px;
+      background: var(--ember);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease;
+      mix-blend-mode: screen;
+    }
+
+    .cursor-ring {
+      position: fixed;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--dune);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.18s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+      opacity: 0.6;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9990;
+      opacity: 0.35;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: fixed;
+      top: 1.25rem;
+      left: 50%;
+      right: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 0 2.5rem;
+      height: 72px;
+      width: min(1120px, calc(100% - 3rem));
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      box-shadow: 0 16px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .header-left {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .header-right {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .header-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.12em;
+      color: var(--cream);
+      text-decoration: none;
+      position: relative;
+    }
+
+    .header-logo span {
+      color: var(--ember);
+    }
+
+    nav a {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--sand);
+      text-decoration: none;
+      opacity: 0.7;
+      transition: opacity 0.2s, color 0.2s;
+    }
+
+    nav a:hover {
+      opacity: 1;
+      color: var(--dune);
+    }
+
+    .btn-cta {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0.55rem 1.4rem;
+      border: 1px solid var(--ember);
+      color: var(--ember);
+      background: transparent;
+      cursor: none;
+      transition: background 0.3s, color 0.3s;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .btn-cta:hover {
+      background: var(--ember);
+      color: var(--dark);
+    }
+
+    /* hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: none;
+      z-index: 200;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: var(--sand);
+      transition: all 0.35s ease;
+    }
+
+    .hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 18, 8, 0.98);
+      z-index: 150;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .mobile-nav.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .mobile-nav a {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      letter-spacing: 0.1em;
+      color: var(--cream);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .mobile-nav a:hover {
+      color: var(--ember);
+    }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 100%, rgba(164, 83, 45, 0.25) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 20% 50%, rgba(139, 105, 20, 0.15) 0%, transparent 55%),
+        linear-gradient(175deg, #1A1208 0%, #2D1F0A 50%, #1A1208 100%);
+    }
+
+    /* dune waves */
+    .dune-wave {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 220px;
+      overflow: hidden;
+    }
+
+    .dune-wave svg {
+      position: absolute;
+      bottom: 0;
+    }
+
+    /* floating particles */
+    .particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--dune);
+      animation: float-up linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes float-up {
+      0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 0.6;
+      }
+
+      90% {
+        opacity: 0.2;
+      }
+
+      100% {
+        transform: translateY(-120vh) translateX(40px);
+        opacity: 0;
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 1.5rem;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--dune);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fade-up 1s ease 0.3s forwards;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(5rem, 14vw, 13rem);
+      line-height: 0.88;
+      letter-spacing: 0.03em;
+      color: var(--cream);
+      position: relative;
+      opacity: 0;
+      animation: fade-up 1s ease 0.6s forwards;
+    }
+
+    .hero-title .ember-word {
+      color: var(--ember);
+      display: inline-block;
+      position: relative;
+    }
+
+    .hero-title .ember-word::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--ember), transparent);
+      animation: line-grow 1.2s ease 1.4s both;
+      transform-origin: center;
+      transform: scaleX(0);
+    }
+
+    @keyframes line-grow {
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .hero-sub {
+      margin-top: 2rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      color: var(--sand);
+      opacity: 0;
+      animation: fade-up 1s ease 0.9s forwards;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-cta-row {
+      margin-top: 3rem;
+      display: flex;
+      gap: 1.2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fade-up 1s ease 1.2s forwards;
+    }
+
+    .btn-primary {
+      padding: 0.9rem 2.5rem;
+      background: var(--ember);
+      color: var(--dark);
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 500;
+      border: none;
+      cursor: none;
+      font-family: 'DM Sans', sans-serif;
+      transition: background 0.3s, transform 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: var(--dune);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      padding: 0.9rem 2.5rem;
+      background: transparent;
+      color: var(--cream);
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 500;
+      border: 1px solid rgba(229, 214, 176, 0.4);
+      cursor: none;
+      font-family: 'DM Sans', sans-serif;
+      transition: border-color 0.3s, color 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--dune);
+      color: var(--dune);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: fade-in 1s ease 2s forwards;
+    }
+
+    .hero-scroll span {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--dust);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, var(--dune), transparent);
+      animation: scroll-pulse 2s ease infinite;
+    }
+
+    @keyframes scroll-pulse {
+
+      0%,
+      100% {
+        opacity: 0.3;
+        transform: scaleY(1);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scaleY(1.2);
+      }
+    }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: var(--charcoal);
+      border-top: 1px solid rgba(196, 164, 107, 0.15);
+      border-bottom: 1px solid rgba(196, 164, 107, 0.15);
+      padding: 2rem 0;
+      overflow: hidden;
+    }
+
+    .stats-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      text-align: center;
+    }
+
+    .stat-item {
+      padding: 1rem;
+    }
+
+    .stat-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      color: var(--ember);
+      line-height: 1;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--dust);
+      margin-top: 0.4rem;
+    }
+
+    /* ── SECTIONS COMMON ── */
+    section {
+      padding: 8rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-full {
+      max-width: 100%;
+      padding: 0;
+    }
+
+    .section-tag {
+      font-size: 0.68rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--ember);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      line-height: 1;
+      letter-spacing: 0.02em;
+      color: var(--cream);
+      margin-bottom: 1.5rem;
+    }
+
+    .section-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      line-height: 1.75;
+      color: var(--sand);
+      max-width: 600px;
+    }
+
+    /* reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-50px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(50px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* delay helpers */
+    .d1 {
+      transition-delay: 0.1s;
+    }
+
+    .d2 {
+      transition-delay: 0.2s;
+    }
+
+    .d3 {
+      transition-delay: 0.3s;
+    }
+
+    .d4 {
+      transition-delay: 0.4s;
+    }
+
+    .d5 {
+      transition-delay: 0.5s;
+    }
+
+    .d6 {
+      transition-delay: 0.6s;
+    }
+
+    /* ── PROBLEM / SOLUTION ── */
+    #problem {
+      background: var(--charcoal);
+      max-width: 100%;
+      padding: 8rem 2rem;
+    }
+
+    .ps-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .ps-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      margin-top: 5rem;
+    }
+
+    .ps-card {
+      position: relative;
+      padding: 3rem;
+      border: 1px solid rgba(196, 164, 107, 0.12);
+      overflow: hidden;
+    }
+
+    .ps-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(139, 105, 20, 0.06) 0%, transparent 60%);
+    }
+
+    .ps-card.problem-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--clay), transparent);
+    }
+
+    .ps-card.solution-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--dune), transparent);
+    }
+
+    .ps-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .ps-card-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.05em;
+      color: var(--cream);
+      margin-bottom: 1.2rem;
+    }
+
+    .ps-card p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--sand);
+    }
+
+    .problem-points {
+      list-style: none;
+      margin-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .problem-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      color: var(--sand);
+      opacity: 0.85;
+    }
+
+    .problem-points li::before {
+      content: '—';
+      color: var(--clay);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .solution-points {
+      list-style: none;
+      margin-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .solution-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      color: var(--sand);
+      opacity: 0.85;
+    }
+
+    .solution-points li::before {
+      content: '✦';
+      color: var(--dune);
+      flex-shrink: 0;
+      font-size: 0.6rem;
+      margin-top: 3px;
+    }
+
+    /* ── TEAM ── */
+    #team {
+      padding: 8rem 2rem;
+    }
+
+    .team-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 5rem;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .member-card {
+      position: relative;
+      overflow: hidden;
+      cursor: none;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(18px);
+      border-radius: 28px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.3s ease, transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .member-card:hover {
+      border-color: rgba(255, 255, 255, 0.24);
+      transform: translateY(-8px);
+      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.45);
+    }
+
+    .member-avatar {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      display: block;
+      background: linear-gradient(160deg, #2D2416, #3D2E14);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .avatar-placeholder {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: linear-gradient(160deg, #2D2416 0%, #3D3020 40%, #2D2416 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .avatar-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 35%, rgba(196, 164, 107, 0.08) 0%, transparent 65%);
+    }
+
+    .avatar-initials {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4rem;
+      color: rgba(196, 164, 107, 0.25);
+      z-index: 1;
+      letter-spacing: 0.05em;
+    }
+
+    .avatar-circle {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 1px solid rgba(196, 164, 107, 0.1);
+      animation: pulse-ring 3s ease infinite;
+    }
+
+    .avatar-circle:nth-child(2) {
+      width: 130px;
+      height: 130px;
+      animation-delay: 0.5s;
+    }
+
+    .avatar-circle:nth-child(3) {
+      width: 180px;
+      height: 180px;
+      animation-delay: 1s;
+    }
+
+    @keyframes pulse-ring {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 0.5;
+      }
+
+      50% {
+        transform: scale(1.05);
+        opacity: 0.2;
+      }
+    }
+
+    .member-hover {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(26, 18, 8, 0.97) 0%, rgba(26, 18, 8, 0.4) 50%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.8rem;
+      transform: translateY(20px);
+      opacity: 0;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .member-card:hover .member-hover {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .member-bio {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--sand);
+      margin-bottom: 1rem;
+    }
+
+    .member-info {
+      padding: 1.4rem 1.6rem;
+    }
+
+    .member-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.05em;
+      color: var(--cream);
+      display: block;
+    }
+
+    .member-role {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--dune);
+      margin-top: 0.2rem;
+      display: block;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(196, 164, 107, 0.3), transparent);
+      margin: 0;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: linear-gradient(175deg, #1A1208, #2D1F0A 50%, #1A1208);
+      max-width: 100%;
+      padding: 8rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #contact::before {
+      content: '';
+      position: absolute;
+      bottom: -100px;
+      right: -100px;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 98, 42, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .contact-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      margin-top: 4rem;
+      align-items: start;
+    }
+
+    .contact-left .section-body {
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+      font-size: 0.9rem;
+      color: var(--sand);
+    }
+
+    .contact-detail-icon {
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(196, 164, 107, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    /* form */
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-field label {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--dust);
+    }
+
+    .form-field input,
+    .form-field textarea,
+    .form-field select {
+      background: rgba(45, 36, 22, 0.6);
+      border: 1px solid rgba(196, 164, 107, 0.15);
+      color: var(--cream);
+      padding: 0.85rem 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+      resize: none;
+      cursor: none;
+      -webkit-appearance: none;
+    }
+
+    .form-field input:focus,
+    .form-field textarea:focus,
+    .form-field select:focus {
+      border-color: var(--dune);
+    }
+
+    .form-field input::placeholder,
+    .form-field textarea::placeholder {
+      color: var(--dust);
+      opacity: 0.6;
+    }
+
+    .form-field select option {
+      background: var(--charcoal);
+    }
+
+    .submit-btn {
+      padding: 1rem 2.5rem;
+      background: var(--ember);
+      color: var(--dark);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 500;
+      border: none;
+      cursor: none;
+      transition: background 0.3s, transform 0.2s;
+      align-self: flex-start;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .submit-btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateX(-100%);
+      transition: transform 0.4s ease;
+    }
+
+    .submit-btn:hover::after {
+      transform: translateX(0);
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      border-top: 1px solid rgba(196, 164, 107, 0.1);
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      letter-spacing: 0.15em;
+      color: var(--cream);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-logo span {
+      color: var(--ember);
+    }
+
+    .footer-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--dust);
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-copy {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      color: var(--dust);
+      opacity: 0.5;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fade-up {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fade-in {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-section {
+      background: var(--ember);
+      padding: 0.9rem 0;
+      overflow: hidden;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      white-space: nowrap;
+      animation: marquee 18s linear infinite;
+    }
+
+    .marquee-item {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.2em;
+      color: var(--dark);
+      padding: 0 2.5rem;
+      flex-shrink: 0;
+    }
+
+    .marquee-item::after {
+      content: '✦';
+      margin-left: 2.5rem;
+      color: rgba(26, 18, 8, 0.4);
+    }
+
+    @keyframes marquee {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+
+      .header-left nav,
+      .header-right .btn-cta {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .mobile-nav {
+        display: flex;
+      }
+
+      .header-right {
+        display: none;
+      }
+
+      .header-left {
+        justify-content: flex-start;
+      }
+
+      header {
+        left: 0;
+        right: 0;
+        transform: none;
+        width: 100%;
+        border-radius: 0;
+        grid-template-columns: auto 1fr auto;
+      }
+
+      .ps-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .team-grid {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        padding: 0 1.2rem;
+      }
+
+      section {
+        padding: 5rem 1.2rem;
+      }
+
+      .hero-cta-row {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+
+    /* countdown / impact number animation */
+    .count-up {
+      display: inline;
+    }
+
+    /* horizontal rule accent */
+    .accent-line {
+      width: 60px;
+      height: 3px;
+      background: var(--ember);
+      margin-bottom: 2rem;
+    }
+
+    /* big quote block */
+    .manifesto {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 7rem 2rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .manifesto-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.6rem, 4vw, 3rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.4;
+      color: var(--cream);
+      position: relative;
+    }
+
+    .manifesto-quote::before {
+      content: '"';
+      font-size: 8rem;
+      color: var(--ember);
+      opacity: 0.15;
+      position: absolute;
+      top: -2rem;
+      left: -1rem;
+      font-style: normal;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .manifesto-source {
+      margin-top: 1.5rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--dune);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Mobile nav -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="./index.html" onclick="closeMobileNav()">Home</a>
+    <a href="./index.html#problem" onclick="closeMobileNav()">Problem</a>
+    <a href="./routes/projects.html" onclick="closeMobileNav()">Projects</a>
+    <a href="./index.html#team" onclick="closeMobileNav()">Team</a>
+    <a href="./routes/contact.html" onclick="closeMobileNav()">Contact</a>
+  </div>
+
+  <!-- ── HEADER ── -->
+  <header>
+    <div class="header-left">
+      <nav>
+        <a href="#hero">Home</a>
+        &nbsp;&nbsp;&nbsp;
+        <a href="#problem">Our Mission</a>
+        &nbsp;&nbsp;&nbsp;
+        <a href="./routes/solution.html">Solution</a>
+        &nbsp;&nbsp;&nbsp;
+        <a href="./routes/projects.html">Projects</a>
+      </nav>
+    </div>
+
+    <a href="#hero" class="header-logo">ABA<span>DA</span>HUSHA</a>
+
+    <div class="header-right">
+      <nav>
+        <a href="#team">Team</a>
+        &nbsp;&nbsp;&nbsp;
+        <a href="./routes/contact.html">Contact</a>
+      </nav>
+      <a href="./routes/contact.html" class="btn-cta">Join Us</a>
+    </div>
+
+    <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMobileNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- ── HERO ── -->
+  <section id="hero" class="section-full" style="max-width:100%; padding:0;">
+    <div class="hero-bg"></div>
+
+    <div class="particles" id="particles"></div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow">Kigali · Rwanda · Est. 2024</p>
+      <h1 class="hero-title">
+        OPPORTUNITY<br>
+        <span class="ember-word">BRIDGE</span>
+      </h1>
+      <p class="hero-sub">We don't wait for opportunity — we build it. ABADAHUSHA is on a mission to end youth
+        unemployment, one skill at a time.</p>
+      <div class="hero-cta-row">
+        <a href="#problem" class="btn-primary">Discover Our Mission</a>
+        <a href="#team" class="btn-outline">Meet The Team</a>
+      </div>
+    </div>
+
+    <div class="dune-wave">
+      <svg viewBox="0 0 1440 220" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%"
+        preserveAspectRatio="none">
+        <path d="M0 140 C360 220 720 60 1080 160 C1260 210 1380 180 1440 160 L1440 220 L0 220 Z" fill="#2D2416"
+          opacity="0.5" />
+        <path d="M0 180 C300 130 600 200 900 160 C1100 135 1300 190 1440 175 L1440 220 L0 220 Z" fill="#1A1208" />
+      </svg>
+    </div>
+
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ── STATS BAR ── -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item reveal d1">
+        <span class="stat-number"><span class="count-up" data-target="63">0</span>%</span>
+        <span class="stat-label">Youth unemployment rate in Rwanda</span>
+      </div>
+      <div class="stat-item reveal d2">
+        <span class="stat-number"><span class="count-up" data-target="10">0</span>M+</span>
+        <span class="stat-label">Young Rwandans entering the workforce yearly</span>
+      </div>
+      <div class="stat-item reveal d3">
+        <span class="stat-number"><span class="count-up" data-target="6">0</span></span>
+        <span class="stat-label">Visionaries driving the change</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MARQUEE ── -->
+  <div class="marquee-section">
+    <div class="marquee-track">
+      <span class="marquee-item">Skills Development</span>
+      <span class="marquee-item">Job Placement</span>
+      <span class="marquee-item">Entrepreneurship</span>
+      <span class="marquee-item">Youth Empowerment</span>
+      <span class="marquee-item">Economic Growth</span>
+      <span class="marquee-item">Breaking Barriers</span>
+      <span class="marquee-item">Skills Development</span>
+      <span class="marquee-item">Job Placement</span>
+      <span class="marquee-item">Entrepreneurship</span>
+      <span class="marquee-item">Youth Empowerment</span>
+      <span class="marquee-item">Economic Growth</span>
+      <span class="marquee-item">Breaking Barriers</span>
+    </div>
+  </div>
+
+  <!-- ── PROBLEM / SOLUTION ── -->
+  <div id="problem" class="section-full" style="max-width:100%; padding:0;">
+    <section style="padding: 8rem 2rem; max-width:1200px; margin: 0 auto;">
+      <div class="ps-inner">
+        <span class="section-tag reveal">The Challenge & Our Answer</span>
+        <h2 class="section-title reveal d1">UNLOCK RWANDA'S<br>OPPORTUNITIES.</h2>
+        <p class="section-body reveal d2">Millions of young people across Rwanda are locked out of economic opportunity
+          — not for lack of ambition, but lack of access. ABADAHUSHA exists to break that wall down.</p>
+
+        <div class="ps-grid">
+          <div class="ps-card problem-card reveal-left d2">
+            <span class="ps-icon">⚡</span>
+            <h3 class="ps-card-title">The Problem</h3>
+            <p>Youth unemployment has reached a crisis point. Structural barriers, skills mismatches, and broken systems
+              leave a generation stranded — talented, hungry, and ignored.</p>
+            <ul class="problem-points">
+              <li>Formal education disconnected from market needs</li>
+              <li>No accessible bridge between talent and opportunity</li>
+              <li>Young people lack networks and mentorship</li>
+              <li>Employers can't find qualified, job-ready candidates</li>
+              <li>Rural and peri-urban youth face geographic exclusion</li>
+            </ul>
+          </div>
+
+          <div class="ps-card solution-card reveal-right d3">
+            <span class="ps-icon">✦</span>
+            <h3 class="ps-card-title">Our Solution</h3>
+            <p>ABADAHUSHA builds the infrastructure of opportunity — connecting skills, talent, and employers in a
+              system designed for Africa's realities and Rwanda's ambitions.</p>
+            <ul class="solution-points">
+              <li>Practical, market-aligned skills training programs</li>
+              <li>Direct employer partnerships and job placement pipelines</li>
+              <li>Mentorship and peer networks for sustained growth</li>
+              <li>Digital-first platform accessible from anywhere</li>
+              <li>Entrepreneurship support for those who want to create</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ── MANIFESTO ── -->
+  <div class="divider"></div>
+  <div class="manifesto reveal">
+    <p class="manifesto-quote">
+      Unemployment is not a personal failure —<br>it is a systemic one. We choose to fix the system.
+    </p>
+    <p class="manifesto-source">— ABADAHUSHA Founding Manifesto</p>
+  </div>
+  <div class="divider"></div>
+
+  <!-- ── TEAM ── -->
+  <section id="team">
+    <div class="team-header">
+      <div>
+        <span class="section-tag reveal">The People</span>
+        <h2 class="section-title reveal d1">SIX MINDS.<br>ONE MISSION.</h2>
+      </div>
+      <p class="section-body reveal d2" style="max-width:360px; font-size:1rem;">Each member of ABADAHUSHA brings a
+        unique lens — together, we cover every dimension of the problem.</p>
+    </div>
+
+    <div class="team-grid">
+
+      <div class="member-card reveal d1">
+        <img class="member-avatar" src="./img/ezra.jpeg" alt="Ezra Blessing Zigira">
+        <div class="member-hover">
+          <p class="member-bio">A dedicated and responsible leader who guides the ABADAHUSHA team toward achieving its
+            mission. He coordinates all activities, make key decisions, and ensure every member works together
+            effectively to reduce unemployment and create opportunities..</p>
+        </div>
+        <div class="member-info">
+          <span class="member-name">Ezra Blessing Zigira</span>
+          <span class="member-role">Group leader</span>
+        </div>
+      </div>
+
+      <div class="member-card reveal d2">
+        <img class="member-avatar" src="./img/sheja.jpeg" alt="Sheja D Emmery">
+        <div class="member-hover">
+          <p class="member-bio">A creative team member who brings ideas to life through video content. He plans, shoot,
+            and edit videos that showcase ABADAHUSHA’s vision, helping to communicate our message in a clear and
+            engaging way.</p>
+        </div>
+        <div class="member-info">
+          <span class="member-name">Sheja D Emmery</span>
+          <span class="member-role">producer</span>
+        </div>
+      </div>
+
+      <div class="member-card reveal d3">
+        <img class="member-avatar" src="./img/ganza.jpeg" alt="Ganza Edgar">
+        <div class="member-hover">
+          <p class="member-bio">A talented designer responsible for creating the visual identity of ABADAHUSHA. From
+            logos to graphics, He makes sure everything looks professional, attractive, and easy to understand..</p>
+        </div>
+        <div class="member-info">
+          <span class="member-name">Ganza Edgar </span>
+          <span class="member-role">design artist</span>
+        </div>
+      </div>
+
+      <div class="member-card reveal d2">
+        <img class="member-avatar" src="./img/cedric.jpeg" alt="Karayenzi Cedric">
+        <div class="member-hover">
+          <p class="member-bio">A strong communicator who builds connections with people, organizations, and potential
+            partners. He helps expand opportunities by linking job seekers, employers, and supporters to the ABADAHUSHA
+            platform.</p>
+        </div>
+        <div class="member-info">
+          <span class="member-name">Karayenzi Cedric</span>
+          <span class="member-role">networker</span>
+        </div>
+      </div>
+
+      <div class="member-card reveal d3">
+        <img class="member-avatar" src="./img/nathan.jpg" alt="Elnathan Mulugeta">
+        <div class="member-hover">
+          <p class="member-bio">A well-structured and detail-oriented member who plans and manages activities. He
+            ensures
+            tasks are completed on time, events run smoothly, and the team stays organized..</p>
+        </div>
+        <div class="member-info">
+          <span class="member-name">Elnathan Mulugeta</span>
+          <span class="member-role">organiser</span>
+        </div>
+      </div>
+
+      <div class="member-card reveal d4">
+        <img class="member-avatar" src="./img/enzo.jpeg" alt="Ngarambe I Enzo">
+        <div class="member-hover">
+          <p class="member-bio">A skilled tech expert who builds and maintains the ABADAHUSHA website and platform. He
+            ensures the system works well, is user-friendly, and connects job seekers with opportunities efficiently..
+          </p>
+        </div>
+        <div class="member-info">
+          <span class="member-name">Ngarambe I Enzo</span>
+          <span class="member-role">web developer</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── CONTACT ── -->
+  <div id="contact" class="section-full"
+    style="max-width:100%; padding:0; background: linear-gradient(175deg, #1A1208, #2D1F0A 50%, #1A1208); position:relative; overflow:hidden;">
+    <div
+      style="position:absolute; bottom:-100px; right:-100px; width:500px; height:500px; border-radius:50%; background:radial-gradient(circle, rgba(212,98,42,0.08) 0%, transparent 70%); pointer-events:none;">
+    </div>
+    <section style="padding: 8rem 2rem; max-width: 1100px; margin: 0 auto;">
+      <div class="contact-inner">
+        <span class="section-tag reveal">Get In Touch</span>
+        <h2 class="section-title reveal d1">LET'S BUILD<br>TOGETHER.</h2>
+
+        <div class="contact-grid">
+          <div class="contact-left reveal-left d2">
+            <p class="section-body">Whether you're an employer, partner, donor, or a young person looking for
+              opportunity — we want to hear from you. Every connection moves the mission forward.</p>
+            <br><br>
+            <div class="contact-detail">
+              <div class="contact-detail-icon">✉</div>
+              <span>hello@abadahusha.rw</span>
+            </div>
+            <div class="contact-detail">
+              <div class="contact-detail-icon">☎</div>
+              <span>+250 7XX XXX XXX</span>
+            </div>
+            <div class="contact-detail">
+              <div class="contact-detail-icon">⌖</div>
+              <span>Kigali, Rwanda</span>
+            </div>
+            <br>
+            <div class="accent-line"></div>
+            <p style="font-size:0.8rem; color: var(--dust); line-height:1.8;">We typically respond within 24 hours. For
+              urgent partnership inquiries, please mention it in your message.</p>
+          </div>
+
+          <div class="contact-right reveal-right d3">
+            <form class="contact-form" onsubmit="handleSubmit(event)">
+              <div class="form-row">
+                <div class="form-field">
+                  <label>First Name</label>
+                  <input type="text" placeholder="Amara">
+                </div>
+                <div class="form-field">
+                  <label>Last Name</label>
+                  <input type="text" placeholder="Mugisha">
+                </div>
+              </div>
+              <div class="form-field">
+                <label>Email Address</label>
+                <input type="email" placeholder="you@example.com">
+              </div>
+              <div class="form-field">
+                <label>I am a...</label>
+                <select>
+                  <option value="">Select your role</option>
+                  <option>Job Seeker</option>
+                  <option>Employer / Partner</option>
+                  <option>Investor / Donor</option>
+                  <option>Press / Media</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label>Message</label>
+                <textarea rows="5" placeholder="Tell us how we can work together..."></textarea>
+              </div>
+              <button type="submit" class="submit-btn">Send Message →</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <span class="footer-logo">ABA<span>DA</span>HUSHA</span>
+    <p class="footer-tagline">Forging Futures. Ending Unemployment.</p>
+    <p class="footer-copy">© 2024 ABADAHUSHA. All rights reserved. Kigali, Rwanda.</p>
+  </footer>
+
+  <script>
+    // ── CURSOR
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.left = mx + 'px';
+      cursor.style.top = my + 'px';
+    });
+
+    function animateRing() {
+      rx += (mx - rx) * 0.1;
+      ry += (my - ry) * 0.1;
+      ring.style.left = rx + 'px';
+      ring.style.top = ry + 'px';
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+
+    document.querySelectorAll('a, button, .member-card, input, textarea, select').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        ring.style.width = '60px';
+        ring.style.height = '60px';
+        ring.style.opacity = '1';
+        cursor.style.transform = 'translate(-50%,-50%) scale(0.4)';
+      });
+      el.addEventListener('mouseleave', () => {
+        ring.style.width = '36px';
+        ring.style.height = '36px';
+        ring.style.opacity = '0.6';
+        cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+      });
+    });
+
+    // ── PARTICLES
+    function spawnParticles() {
+      const container = document.getElementById('particles');
+      for (let i = 0; i < 28; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = Math.random() * 3 + 1;
+        p.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random() * 100}%;
+      bottom:${Math.random() * 20}%;
+      animation-duration:${Math.random() * 14 + 8}s;
+      animation-delay:${Math.random() * 10}s;
+      opacity:0;
+    `;
+        container.appendChild(p);
+      }
+    }
+    spawnParticles();
+
+    // ── MOBILE NAV
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    function toggleMobileNav() {
+      hamburger.classList.toggle('open');
+      mobileNav.classList.toggle('open');
+      document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+    }
+    function closeMobileNav() {
+      hamburger.classList.remove('open');
+      mobileNav.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // ── SCROLL REVEAL
+    const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    // ── COUNT UP
+    function countUp(el) {
+      const target = parseInt(el.getAttribute('data-target'));
+      const duration = 1800;
+      const start = performance.now();
+      function update(now) {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(eased * target);
+        if (progress < 1) requestAnimationFrame(update);
+      }
+      requestAnimationFrame(update);
+    }
+
+    const countEls = document.querySelectorAll('.count-up');
+    const countObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          countUp(e.target);
+          countObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    countEls.forEach(el => countObserver.observe(el));
+
+    // ── HEADER SCROLL
+    const header = document.querySelector('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        header.style.background = 'rgba(26,18,8,0.97)';
+        header.style.backdropFilter = 'blur(12px)';
+      } else {
+        header.style.background = 'linear-gradient(180deg, rgba(26,18,8,0.95) 0%, transparent 100%)';
+        header.style.backdropFilter = 'blur(6px)';
+      }
+    });
+
+    // ── FORM SUBMIT
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.submit-btn');
+      btn.textContent = 'Message Sent ✦';
+      btn.style.background = 'var(--dune)';
+      setTimeout(() => {
+        btn.textContent = 'Send Message →';
+        btn.style.background = 'var(--ember)';
+        e.target.reset();
+      }, 3000);
+    }
+
+    // ── PARALLAX HERO
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY;
+      const heroBg = document.querySelector('.hero-bg');
+      const heroContent = document.querySelector('.hero-content');
+      if (heroBg) heroBg.style.transform = `translateY(${scrolled * 0.4}px)`;
+      if (heroContent) heroContent.style.transform = `translateY(${scrolled * 0.2}px)`;
+    });
+  </script>
+</body>
+
+</html>
